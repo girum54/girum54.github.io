@@ -1,5 +1,5 @@
-/* Small working versions of each project. Every name and number here is invented:
-   nothing is copied from the private projects, and nothing is sent or saved. */
+/* Small working versions of each part of the ERP. Every name and number here is invented:
+   nothing is copied from the real system, and nothing is sent or saved. */
 const h = (tag, props = {}, ...kids) => {
   const { on, ...rest } = props, e = Object.assign(document.createElement(tag), rest);
   if (on) e.onclick = on; e.append(...kids.flat().filter(k => k != null && k !== false)); return e;
@@ -54,85 +54,60 @@ function claims(el, beat) {
   })();
 }
 
-/* Queenie: GitHub moves the card for you */
-function queenie(el, beat) {
-  const steps = [['Open a pull request', 'You’re working on “Login screen”.'], ['Merge it', 'The pull request is open, so Queenie moved the card to In review.'], ['Start again', 'It’s merged, so Queenie moved the card to Done.']]; let at = 0; const body = h('div'), say = live(); el.append(body, say);
-  (function draw() {
-    const cards = [['Login screen', at, true], ['Dark mode', 0], ['Push alerts', 1], ['Invite a friend', 2]];
-    redraw(body, [h('div', { className: 'g-board' }, ['In progress', 'In review', 'Done'].map((n, k) => h('section', {}, h('h4', {}, n), cards.filter(c => c[1] === k).map(c => h('p', { className: c[2] ? 'g-card g-win' : 'g-card' }, c[0]))))),
-      btn(steps[at][0], () => { at = (at + 1) % 3; beat(); draw(); })]);
-    say.textContent = steps[at][1];
+/* Policies: change who and what is covered, and keep the record */
+function policies(el, beat) {
+  let list, log; const body = h('div'), say = live(); el.append(body, say);
+  const adds = [['Add a member', 'Hanna, new employee'], ['Add a dependent', 'Hanna’s son'], ['Add a vehicle', 'Delivery van']];
+  const start = () => { list = ['Dawit, employee', 'Dawit’s daughter', 'Office building']; log = 0; };
+  start();
+  (function draw(text = 'A policy covers people, vehicles and property.') {
+    redraw(body, [h('p', { className: 'g-ask' }, 'Covered by this policy'), h('ul', { className: 'g-rows g-cut' }, list.map(n => h('li', {}, n, h('button', { type: 'button', className: 'g-x', ariaLabel: 'Remove ' + n, on: () => { list = list.filter(q => q !== n); log++; beat(); draw(`Change ${log} recorded: ${n} removed.`); } }, 'Remove')))),
+      h('div', { className: 'g-set' }, adds.filter(a => !list.includes(a[1])).map(([t, n]) => btn(t, () => { list.push(n); log++; beat(); draw(`Change ${log} recorded: ${n} added.`); })), log > 5 && btn('Start again', () => { start(); draw(); }))]);
+    say.textContent = text;
   })();
 }
 
-/* A chat, for the bots */
-function chat(el, start) {
-  const log = h('div', { className: 'g-chat' }), keys = h('div', { className: 'g-set' }); log.setAttribute('role', 'log'); log.tabIndex = 0; log.setAttribute('aria-label', 'Chat'); el.append(log, keys);
-  const put = (t, me) => { log.append(h('p', { className: me ? 'g-me' : '', lang: /[\u1200-\u137f]/.test(t) ? 'am' : 'en' }, t)); while (log.children.length > 12) log.firstChild.remove(); log.scrollTop = log.scrollHeight; };
-  const ask = opts => redraw(keys, opts.map(([t, f]) => btn(t, () => { put(t, true); f(); }))); start(put, ask);
-}
-function clinic(el, beat) {
-  chat(el, (put, ask) => {
-    const begin = () => { put('Welcome. What would you like to do?'); ask([['Register', name], ['See memberships', plans]]); };
-    const name = () => { beat(); put('You’re registered. Would you like a membership?'); ask([['Yes', plans], ['Not now', begin]]); };
-    const plans = () => { put('Who is it for?'); ask([['Just me', pay], ['My family', pay]]); };
-    const pay = () => { put('Your membership is ready. Pay to start it.'); ask([['Pay', () => { beat(); put('Paid. Your membership is active.'); ask([['Start again', begin]]); }]]); };
-    begin();
-  });
-}
-function word(el, beat) {
-  const text = [['Psalm 23', 'The LORD is my shepherd; I shall not want.', 'መዝሙር 23', 'እግዚአብሔር እረኛዬ ነው፥ የሚያሳጣኝም የለም።'], ['Psalm 24', 'The earth is the LORD’s, and the fulness thereof; the world, and they that dwell therein.', 'መዝሙር 24', 'ምድርና ሞላዋ ለእግዚአብሔር ናት፥ ዓለምም በእርስዋም የሚኖሩ ሁሉ።'], ['Psalm 25', 'Unto thee, O LORD, do I lift up my soul.', 'መዝሙር 25', 'አቤቱ፥ ወደ አንተ ነፍሴን አነሣለሁ።']];
-  chat(el, (put, ask) => {
-    let am = 0, hour = '', day = 0;
-    const begin = () => { day = 0; put('Which language would you like to read in?'); ask([['English', () => { am = 0; when(); }], ['አማርኛ', () => { am = 2; when(); }]]); };
-    const when = () => { put('What time should I send your reading?'); ask(['6:00 AM', '1:00 PM', '9:00 PM'].map(t => [t, () => { hour = t; send(); }])); };
-    const send = () => { const q = text[day++]; beat(); put(`${hour}, ${q[am]}`); put(q[am + 1]); put(day === 1 ? 'Reading streak: 1 day' : `Reading streak: ${day} days`); ask([day < text.length ? ['Next day', send] : ['Start again', begin]]); };
-    begin();
-  });
+/* Finance: what is still owed, and for how long */
+function finance(el, beat) {
+  const start = () => [['Up to 30 days', 42000], ['31 to 60 days', 27500], ['61 to 90 days', 14000], ['Over 90 days', 8200]]; let rows = start(), waiting = null; const body = h('div'), say = live(); el.append(body, say);
+  (function draw(text = 'The oldest money needs chasing first.') {
+    const top = 42000, due = rows.reduce((s, r) => s + r[1], 0), old = [...rows].reverse().find(r => r[1]);
+    redraw(body, [h('dl', { className: 'g-count' }, h('div', {}, h('dt', {}, 'Still owed'), h('dd', {}, due.toLocaleString('en')))),
+      h('div', { className: 'g-bars' }, rows.map(([t, n], i) => { const bar = h('i', { className: i === 3 && n ? 'g-hot' : '' }); bar.style.width = n / top * 100 + '%'; return h('div', {}, h('span', {}, t), h('b', {}, n.toLocaleString('en')), h('div', {}, bar)); })),
+      !old ? btn('Start again', () => { rows = start(); draw(); }) : waiting ? btn('Approve as a second person', () => { waiting[1] = 0; waiting = null; beat(); draw('Approved. The payment is on the books.'); }) : btn(`Record the ${old[0].toLowerCase()} payment`, () => { waiting = old; draw('Recorded. Someone else has to approve it.'); })]);
+    say.textContent = text;
+  })();
 }
 
-/* Event scheduler: the real sum, on a real calendar */
-function events(el, beat) {
-  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], now = new Date(); let y = now.getFullYear(), m = now.getMonth(), nth = 2, day = 4; const body = h('div'), say = live(); el.append(body, say);
-  const pick = (label, opts, v, f) => { const s = h('select', {}, opts.map(([t, k]) => h('option', { value: k, selected: k === v }, t))); s.setAttribute('aria-label', label); s.onchange = () => { f(+s.value); beat(); draw(); }; return s; };
-  function draw() {
-    const count = new Date(y, m + 1, 0).getDate(), first = new Date(y, m, 1).getDay(), title = new Date(y, m, 1).toLocaleDateString('en', { month: 'long', year: 'numeric' });
-    const fits = Array.from({ length: count }, (_, i) => i + 1).filter(d => { const w = (first + d - 1) % 7; return day === 7 ? w > 0 && w < 6 : w === day; }), hit = nth < 0 ? fits.at(-1) : fits[nth];
-    const turn = k => () => { const d = new Date(y, m + k, 1); y = d.getFullYear(); m = d.getMonth(); draw(); }, prev = btn('‹', turn(-1)), next = btn('›', turn(1)); prev.setAttribute('aria-label', 'Previous month'); next.setAttribute('aria-label', 'Next month');
-    redraw(body, [h('p', { className: 'g-ask g-line' }, 'Every month on the ', pick('Which one', [['first', 0], ['second', 1], ['third', 2], ['fourth', 3], ['last', -1]], nth, v => nth = v), pick('Day', [...days.map((d, i) => [d, i]), ['weekday', 7]], day, v => day = v)),
-      h('div', { className: 'g-month' }, prev, h('strong', {}, title), next),
-      h('div', { className: 'g-days', ariaHidden: 'true' }, days.map(d => h('b', {}, d[0])), Array.from({ length: first }, () => h('span')), Array.from({ length: count }, (_, i) => h('span', { className: i + 1 === hit ? 'g-win' : '' }, String(i + 1))))]);
-    say.textContent = 'It falls on ' + new Date(y, m, hit).toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' }) + '.';
-  }
-  draw();
+/* Access: each role sees only its own work */
+function access(el, beat) {
+  const can = ['Add a client', 'Ask insurers for quotes', 'Decide a claim', 'Approve a payment', 'See every team’s work'], roles = { 'Sales rep': [0], Underwriter: [0, 1], 'Claims officer': [2], Manager: [0, 1, 2, 3, 4] }; let at = 'Sales rep'; const body = h('div'), say = live(); el.append(body, say);
+  (function draw() {
+    redraw(body, [h('p', { className: 'g-ask' }, 'Sign in as'), h('div', { className: 'g-set' }, Object.keys(roles).map(r => btn(r, () => { at = r; beat(); draw(); }, r === at))), h('ul', { className: 'g-rows' }, can.map((t, i) => { const yes = roles[at].includes(i); return h('li', { className: yes ? 'g-win' : 'g-no' }, t, h('b', {}, yes ? 'Yes' : 'No')); }))]);
+    say.textContent = `${at}: ${roles[at].length} of ${can.length} abilities.`;
+  })();
 }
 
-function jabbok(el) { el.append(h('a', { href: 'https://holyspirit-encounter.onrender.com' }, h('img', { src: 'jabbok.webp', width: 1000, height: 660, loading: 'lazy', alt: 'The Jabbok home page: the ministry’s name in Amharic over a river at dawn' }))); }
-
-/* Each feature is a fruit of the tree */
+/* What each part of the system does */
 const fruit = {
-  sales: [['Duplicate check', 'Catches a company that’s already on the list.'], ['Bulk uploads', 'Brings in a whole list at once.'], ['Leads and tasks', 'Shows each rep who to call next.'], ['Reports', 'Gives reps and managers the same numbers.']],
-  under: [['Quote requests', 'Asks the insurers for their prices.'], ['Bid comparison', 'Puts every bid side by side.'], ['Placement', 'Follows the client’s choice through to cover.']],
-  claims: [['Claim checks', 'Shows an officer what’s in each claim.'], ['Decisions', 'Records every approval and rejection.'], ['Dashboards', 'Shows officers, team leaders and managers where things stand.']],
-  queenie: [['Shared board', 'Keeps a small team’s work in one place.'], ['GitHub link', 'Moves cards when the code moves.'], ['Claude matching', 'Finds the task a pull request belongs to.']],
-  clinic: [['Services and prices', 'Answers the first question patients ask.'], ['Registration', 'Signs patients up in a chat.'], ['Memberships', 'Lets patients choose and manage a plan.'], ['Payments', 'Takes payment in the same chat.']],
-  events: [['Awkward repeats', 'Works out dates like the last weekday of a month.'], ['Calendar', 'Shows every event in its month.']],
-  jabbok: [['Amharic pages', 'Speaks to people in their own language.'], ['Prayer requests', 'Gives visitors a way to ask for prayer.'], ['Programmes', 'Tells people what the ministry does.']],
-  word: [['Daily reading', 'Sends the next chapter every day.'], ['Your hour', 'Arrives at the time you choose.'], ['Two languages', 'Reads in English or Amharic.'], ['Streak', 'Counts the days you’ve kept reading.']],
+  sales: [['Pipeline', 'Follows each prospect from the first call to a signed policy.'], ['Duplicate check', 'Warns a rep when a company is already on the list, even if it’s spelled differently.'], ['Bulk upload', 'Previews a whole spreadsheet and checks every row before anything is saved.'], ['Targets', 'Shows each rep and team how close they are to their goal.'], ['Phone app', 'Keeps working without a connection, then catches up.'], ['Reports', 'Ranks reps by any column and exports to Excel.']],
+  under: [['Quote letters', 'Builds the request to insurers from the client’s own details, for each type of cover.'], ['Insurer portal', 'Lets each insurer answer online instead of by email.'], ['Bid comparison', 'Lines up every offer side by side, with taxes and fees worked out.'], ['Negotiation', 'Keeps every revised offer, so nothing gets lost.'], ['Placement', 'Walks the client’s choice through to a policy, step by step.']],
+  policies: [['Policy register', 'Keeps every policy, and everything it covers, in one place.'], ['Members', 'Lists employees and their dependents, with the benefits each one has.'], ['Asset register', 'Records insured vehicles and property.'], ['Changes', 'Adds or removes people and property mid-policy, and records each change.']],
+  claims: [['Claim entry', 'Takes life and medical claims, and saves drafts.'], ['Limit check', 'Compares each claim with what the policy still allows.'], ['Approvals', 'Sends each claim to the officer’s own team leader.'], ['Rejections', 'Records the reason and prints the notice.'], ['Settlement', 'Tracks the money from the insurer to the client.']],
+  finance: [['Payment sheets', 'Groups approved claims into one payment.'], ['Second approval', 'The person who prepares a payment can’t approve it.'], ['Commission', 'Shows what insurers still owe the brokerage, and how old it is.'], ['Books', 'Keeps receipts, journals and the trial balance together.'], ['Exports', 'Produces Excel, PDF and Word files.']],
+  access: [['Abilities', 'Gives people exactly what their job needs, one ability at a time.'], ['Audit log', 'Shows who changed what, and when.'], ['Notifications', 'Tells people when something is waiting for them.'], ['Teams', 'Matches the way the company is organised.']],
 };
 function basket(id, pick) {
   const all = fruit[id], box = h('div', { className: 'g-fruit' }); let at = -1;
-  (function draw() { redraw(box, [h('h4', {}, 'Its fruit'), h('div', { className: 'g-set' }, all.map(([t], i) => btn(t, () => { at = at === i ? -1 : i; pick(at, all.length); draw(); }, i === at))), h('p', { className: 'g-tell' }, at < 0 ? 'Pick a fruit to see what it does.' : all[at][1])]); box.lastChild.setAttribute('role', 'status'); })();
+  (function draw() { redraw(box, [h('h4', {}, 'What it does'), h('div', { className: 'g-set' }, all.map(([t], i) => btn(t, () => { at = at === i ? -1 : i; pick(at, all.length); draw(); }, i === at))), h('p', { className: 'g-tell' }, at < 0 ? 'Pick one to see how it helps.' : all[at][1])]); box.lastChild.setAttribute('role', 'status'); })();
   return box;
 }
 
-const kinds = { sales, under, claims, queenie, clinic, events, jabbok, word };
-const notes = { sales: 1, under: 1, claims: 1, clinic: 1 };
+const kinds = { sales, under, policies, claims, finance, access };
 export function glimpse(root, beat = () => {}, pick = () => {}) {
   root.querySelectorAll('.g-fruit').forEach(e => e.remove());
   for (const el of root.querySelectorAll('[data-glimpse]')) {
     const id = el.dataset.glimpse; el.replaceChildren(); el.className = 'glimpse g-' + id; kinds[id](el, beat); el.before(basket(id, pick));
-    if (notes[id]) el.append(h('p', { className: 'g-note' }, 'A small working copy with made-up names and numbers. The real one stays private.'));
-    if (id === 'queenie') el.append(h('p', { className: 'g-note' }, 'A small working copy with made-up tasks.'));
+    el.append(h('p', { className: 'g-note' }, 'A small working copy with made-up names and numbers. The real system stays private.'));
   }
 }

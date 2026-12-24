@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Girum Tilahun, Software Engineer</title>
-<meta name="description" content="Girum Tilahun is a software engineer who builds and sustains big systems. Step into a small garden and help keep it alive.">
-<meta name="theme-color" content="#cfe6b4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 10 16 3l14 7-14 7z' fill='%238fbf72'/%3E%3Cpath d='M2 10v12l14 7V17z' fill='%233c7a4c'/%3E%3Cpath d='M30 10v12l-14 7V17z' fill='%231f5138'/%3E%3C/svg%3E">
+<meta name="description" content="Girum Tilahun is a software engineer who builds and sustains big systems. Step inside a company at work on the system he looks after: an ERP that runs an insurance brokerage.">
+<meta name="theme-color" content="#d3e1ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%232563eb'/%3E%3Cpath d='M8 6h16v20H8z' fill='%23fff'/%3E%3Cpath d='M8 6h16v5H8z' fill='%23d80e0e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&family=Noto+Sans+Ethiopic:wght@500;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
-:root { --sky: #cfe6b4; --ink: #0b2a1b; --deep: #0f3323; --pale: #f1f9e4; --ember: #ff7a2f; --edge: clamp(1rem, 3vw, 2.5rem);
-  --sans: "Alegreya Sans", "Noto Sans Ethiopic", system-ui, sans-serif; }
+:root { --sky: #d3e1ff; --ink: #12265e; --deep: #12265e; --pale: #ffffff; --red: #d80e0e; --blue: #2563eb; --ember: #ffc72c; --edge: clamp(1rem, 3vw, 2.5rem);
+  --sans: "Alegreya Sans", system-ui, sans-serif; }
 * { box-sizing: border-box; margin: 0; }
 body { font: 400 1.2rem/1.45 var(--sans); font-variant-numeric: lining-nums; color: var(--ink); background: var(--sky); transition: background .9s, color .9s; }
-body.night { --sky: #0a2217; --ink: #f1f9e4; }
+body.night { --sky: #0b1533; --ink: #ffffff; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px; }
 h1, h2, h3 { font-weight: 800; line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }
@@ -40,17 +40,26 @@ ul { list-style: none; padding: 0; }
 .bottom h1 { font-size: clamp(2rem, 3.5vw, 3.3rem);  pointer-events: none; }
 .status { text-align: right; font-weight: 500; max-width: 24rem; pointer-events: none; }
 .status b { display: block; width: fit-content; margin-left: auto; font-weight: 800; font-size: 1.45rem; line-height: 1.2; }
-.trouble .status b { background: var(--ember); color: #260d00; padding: .35rem .7rem; }
+.trouble .status b { background: var(--ember); color: #12265e; padding: .35rem .7rem; }
 
-/* Signs above the buildings */
+#follow, #tour-next { font-weight: 800; background: var(--red); color: var(--pale); padding: .6rem .9rem; line-height: 1.1; pointer-events: auto; }
+#follow { display: block; width: fit-content; margin: .7rem 0 0 auto; } #follow:hover, #tour-next:hover { background: #b80f22; }
+.trouble #follow { display: none; }
+#tour { display: none; position: absolute; left: var(--edge); bottom: 1.6rem; width: min(27rem, calc(100% - 2 * var(--edge))); background: var(--deep); color: var(--pale); padding: 1.4rem 1.5rem; }
+.touring #tour { display: block; } .touring .bottom, .touring .top, .reading .top { visibility: hidden; }
+#tour-text b { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.1; margin-bottom: .5rem; text-wrap: balance; } #tour-text { text-wrap: pretty; }
+.tour-row { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.1rem; }  #tour-end { font-weight: 800; padding: .5rem 0; } #tour-at { margin-left: auto; }
+#plain ol { padding-left: 1.3rem; } #plain li + li { margin-top: .6rem; } #plain ol b { font-weight: 800; }
+
+/* Signs above the rooms */
 .sign { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 800; font-size: 1.05rem; line-height: 1; padding: .4rem .6rem; background: var(--deep); color: var(--pale); will-change: transform; transition: opacity .3s; }
-.sign:hover { background: #1f6b44; }
-.sign.broken { background: var(--ember); color: #260d00; }
+.sign:hover { background: var(--red); }
+.sign.broken { background: var(--ember); color: #12265e; }
 .sign.off { opacity: 0; pointer-events: none; }
 .places { display: none; }
 
-/* What you read when you open a building */
-#panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(29rem, 100%); background: var(--deep); color: var(--pale); padding: 5rem 2.4rem 2.4rem; overflow: auto; transform: translateX(101%); visibility: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s .55s; }
+/* What you read when you open a room */
+#panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(29rem, 100%); background: #ffffff; color: #12265e; padding: 5rem 2.4rem 2.4rem; overflow: auto; transform: translateX(101%); visibility: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s .55s; }
 .reading #panel { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
 #panel:focus { outline: none; }
 #panel h3 { font-size: 2.7rem; margin-bottom: 1rem; }
@@ -61,45 +70,50 @@ ul { list-style: none; padding: 0; }
 .stack { opacity: .85; font-size: 1.05rem; }
 
 /* A small working version of each project */
-.glimpse { background: var(--pale); color: #0b2a1b; padding: 1.1rem; margin-bottom: 1.3rem; font-size: 1.08rem; line-height: 1.3; }
-.g-jabbok { padding: 0; background: none; }
+.glimpse { background: #eaf0ff; color: #12265e; padding: 1.1rem; margin-bottom: 1.3rem; font-size: 1.08rem; line-height: 1.3; }
 .glimpse img { display: block; width: 100%; height: auto; }
 #panel .glimpse p, #plain .glimpse p { margin-bottom: 0; }
 .glimpse > * + *, .glimpse > div:not(.g-set, .g-chat) > * + * { margin-top: .8rem; }
 #panel .glimpse .g-say, #plain .glimpse .g-say { font-weight: 800; margin-top: .8rem; min-height: 1.3em; }
-#panel .glimpse .g-note, #plain .glimpse .g-note { font-size: 1rem; margin-top: .9rem; color: #2f5a41; }
-#stage .g-btn, #plain .g-btn { font-weight: 800; text-decoration: none; background: #1f6b44; color: var(--pale); padding: .55rem .8rem; line-height: 1.1; }
+#panel .glimpse .g-note, #plain .glimpse .g-note { font-size: 1rem; margin-top: .9rem; color: #3c4d80; }
+#stage .g-btn, #plain .g-btn { font-weight: 800; text-decoration: none; background: #2563eb; color: var(--pale); padding: .55rem .8rem; line-height: 1.1; }
 #stage .g-btn:hover, #plain .g-btn:hover { background: var(--deep); }
-#stage .g-btn[aria-pressed=false], #plain .g-btn[aria-pressed=false] { background: #cfe6b4; color: #0b2a1b; }
-#stage .g-btn:disabled, #plain .g-btn:disabled { background: #cfe6b4; color: #4a6b55; cursor: default; }
+#stage .g-btn[aria-pressed=false], #plain .g-btn[aria-pressed=false] { background: #dbe6ff; color: #12265e; }
+#stage .g-btn:disabled, #plain .g-btn:disabled { background: #dbe6ff; color: #4c5c8c; cursor: default; }
 .g-fruit { margin-bottom: 1.3rem; } .g-fruit h4 { font-size: 1.25rem; margin-bottom: .5rem; }
-#stage .g-fruit .g-btn, #plain .g-fruit .g-btn { background: #1f6b44; color: #f1f9e4; }
-#stage .g-fruit .g-btn::before, #plain .g-fruit .g-btn::before { content: ""; display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: #ffd23f; margin-right: .45em; }
-#stage .g-fruit .g-btn[aria-pressed=true], #plain .g-fruit .g-btn[aria-pressed=true] { background: #ffd23f; color: #0b2a1b; }
-#stage .g-fruit .g-btn[aria-pressed=true]::before, #plain .g-fruit .g-btn[aria-pressed=true]::before { background: #0b2a1b; }
+#stage .g-fruit .g-btn, #plain .g-fruit .g-btn { background: #2563eb; color: #ffffff; }
+#stage .g-fruit .g-btn::before, #plain .g-fruit .g-btn::before { content: ""; display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: #d80e0e; margin-right: .45em; } #stage .g-fruit .g-btn::before, #plain .g-fruit .g-btn::before { background: #ffffff; }
+#stage .g-fruit .g-btn[aria-pressed=true], #plain .g-fruit .g-btn[aria-pressed=true] { background: #d80e0e; color: #ffffff; }
+#stage .g-fruit .g-btn[aria-pressed=true]::before, #plain .g-fruit .g-btn[aria-pressed=true]::before { background: #ffffff; }
 #panel .g-tell, #plain .g-tell { margin: .6rem 0 0; }
 .g-set { display: flex; flex-wrap: wrap; gap: .4rem; }
 .g-field { display: block; font-weight: 500; }
-.glimpse input, .glimpse select { font: inherit; font-weight: 800; color: inherit; background: #fff; border: 2px solid #1f6b44; border-radius: 0; padding: .45rem .5rem; }
+.glimpse input, .glimpse select { font: inherit; font-weight: 800; color: inherit; background: #fff; border: 2px solid #2563eb; border-radius: 0; padding: .45rem .5rem; }
 .glimpse input { display: block; width: 100%; margin-top: .3rem; }
-.g-rows li { padding: .4rem .5rem; border-top: 1px solid #b9d5a0; }
-.glimpse .g-hot { background: var(--ember); color: #260d00; }
-.glimpse .g-win { background: #bfe39a; }
+.g-rows li { padding: .4rem .5rem; border-top: 1px solid #b9ccf7; }
+.glimpse .g-hot { background: var(--ember); color: #12265e; }
+.glimpse .g-win { background: #c9d9ff; }
 .glimpse table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .glimpse th, .glimpse td { text-align: right; padding: .45rem .4rem; font-weight: 400; }
-.glimpse thead th { font-weight: 800; white-space: nowrap; } .glimpse tr > :first-child { width: 19%; } .glimpse tbody th { text-align: left; padding-left: 0; } .glimpse tbody tr { border-top: 1px solid #b9d5a0; }
+.glimpse thead th { font-weight: 800; white-space: nowrap; } .glimpse tr > :first-child { width: 19%; } .glimpse tbody th { text-align: left; padding-left: 0; } .glimpse tbody tr { border-top: 1px solid #b9ccf7; }
 .glimpse dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
 .g-count dd { font-weight: 800; font-size: 1.9rem; line-height: 1; margin: 0; }
 .glimpse .g-slip { grid-template-columns: 1fr; gap: 0; background: #fff; }
 .g-slip div { display: flex; justify-content: space-between; padding: .4rem .6rem; } .g-slip dd { margin: 0; font-weight: 800; }
 .g-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
-.g-board section { background: #d9ecc2; padding: .5rem; min-height: 8.6rem; } .g-board h4 { font-size: 1rem; line-height: 1.1; }
-.g-board .g-card { background: #fff; padding: .45rem; margin-top: .4rem; font-size: 1rem; line-height: 1.1; } .g-board .g-card.g-win { background: #1f6b44; color: var(--pale); font-weight: 800; }
+.g-board section { background: #dbe6ff; padding: .5rem; min-height: 8.6rem; } .g-board h4 { font-size: 1rem; line-height: 1.1; }
+.g-board .g-card { background: #fff; padding: .45rem; margin-top: .4rem; font-size: 1rem; line-height: 1.1; } .g-board .g-card.g-win { background: #2563eb; color: var(--pale); font-weight: 800; }
 .g-chat { height: 11.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; } .g-chat p:first-child { margin-top: auto; }
-.g-chat p { background: #fff; padding: .5rem .7rem; max-width: 86%; width: fit-content; } .g-chat .g-me { background: #1f6b44; color: var(--pale); align-self: flex-end; }
+.g-chat p { background: #fff; padding: .5rem .7rem; max-width: 86%; width: fit-content; } .g-chat .g-me { background: #2563eb; color: var(--pale); align-self: flex-end; }
 .g-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .g-month { display: flex; justify-content: space-between; align-items: center; }
-.g-days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; } .g-days > * { padding: .28rem 0; } .g-days .g-win { background: #1f6b44; color: var(--pale); font-weight: 800; }
+.g-days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; } .g-days > * { padding: .28rem 0; } .g-days .g-win { background: #2563eb; color: var(--pale); font-weight: 800; }
+
+.g-cut li, .g-rows li { display: flex; justify-content: space-between; gap: 1rem; }
+#stage .g-x, #plain .g-x { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; color: #2563eb; padding: 0; }
+.g-no { color: #4c5c8c; }
+.g-bars > div { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; } .g-bars > div + div { margin-top: .5rem; } .g-bars div div { grid-column: 1 / -1; background: #dbe6ff; height: .7rem; } .g-bars i { display: block; height: 100%; background: #2563eb; transition: width .5s; }
+.facts { margin: 1.4rem 0; } .facts div { padding: .8rem 0; border-top: 1px solid #12265e33; } #plain .facts div { border-color: #12265e44; } .facts dt { font-size: 2.4rem; font-weight: 800; line-height: 1; } .facts dd { margin: .2rem 0 0; }
 
 /* The same content as an ordinary page */
 #plain { display: none; max-width: 46rem; margin: auto; padding: 3rem var(--edge) 5rem; }
@@ -115,7 +129,7 @@ ul { list-style: none; padding: 0; }
   body { font-size: 1.1rem; }
   .sign:not(.broken) { display: none; }
   .bottom { flex-direction: column; align-items: stretch; gap: .8rem; bottom: 1rem; }
-  .status { text-align: left; }
+  .status { text-align: left; } #follow { margin-left: 0; } #tour { padding: 1.1rem 1.2rem; bottom: 1rem; } #tour-text b { font-size: 1.45rem; }
   .status b { font-size: 1.2rem; margin-left: 0; }
   .bottom br { display: none; }
   .glimpse { padding: .9rem; } .glimpse th, .glimpse td { padding: .4rem .3rem; }
@@ -146,69 +160,73 @@ ul { list-style: none; padding: 0; }
   <div class="bottom">
     <h1>I build<br> and sustain<br> big systems.</h1>
     <div class="places" id="places"></div>
-    <p class="status" aria-live="polite"><b id="state">Everything is growing</b><span id="hint">Drag to look around. Open any tree.</span></p>
+    <p class="status" aria-live="polite"><b id="state">Everyone can work</b><span id="hint">Drag to look around. Open any room.</span><button id="follow">Follow a client</button></p>
   </div>
+  <section id="tour" aria-label="Follow a client"><div id="tour-text" aria-live="polite"></div><div class="tour-row"><button id="tour-next">Next</button><button id="tour-end">Leave</button><span id="tour-at"></span></div></section>
   <aside id="panel" aria-label="Details" tabindex="-1"><button class="close">Close</button><div id="text"></div></aside>
 </div>
 
 <main id="plain">
-  <button id="enter" hidden>Enter the garden</button>
+  <button id="enter" hidden>Enter the company</button>
   <h1>I build and sustain big systems.</h1>
   <article id="p-about">
     <h3>Girum Tilahun</h3>
-    <p>I’m a software engineer with a BSc and an MSc in Software Engineering. I work across the whole product: the database, the server, and the screens people use all day.</p>
-    <p>I also sustain what I build, with the fixes and improvements that come after launch.</p>
+    <p>I’m a software engineer with a BSc and an MSc in Software Engineering. The company you can see runs on the system I look after: an ERP for an insurance brokerage, from the first sales call to the last payment.</p>
+    <dl class="facts">
+      <div><dt>2,700</dt><dd>changes I’ve made to its code since July 2024</dd></div>
+      <div><dt>Half</dt><dd>of all the changes ever made to it, alongside a small team</dd></div>
+      <div><dt>6</dt><dd>parts of the business it covers</dd></div>
+    </dl>
+    <p>Building it was only the start. I keep it healthy too, by fixing what breaks and adding what people need next.</p>
+  </article>
+  <article id="p-story">
+    <h3>How the company works</h3>
+    <ol>
+      <li><b>Sales finds a company.</b> A rep looks one up on the computer, a red pin drops on it over the street, and someone walks in to talk.</li>
+      <li><b>Insurers make their offers.</b> Underwriting asks for prices. Three insurers bring theirs in, and the screen lines them up.</li>
+      <li><b>The choice becomes a policy.</b> It’s filed with everything it covers: staff, families, buildings and vehicles.</li>
+      <li><b>Something goes wrong.</b> A client comes back with a claim. It’s checked against the policy, then approved or sent back.</li>
+      <li><b>The money is followed.</b> One person prepares a payment, and a second person has to approve it.</li>
+      <li><b>Everyone sees only their part.</b> Access decides who can open what, because insurance records are private.</li>
+      <li><b>I keep it all running.</b> The tower in the middle is the ERP. When a room gets stuck, I’m the one in the yellow hat.</li>
+    </ol>
   </article>
   <article id="p-sales">
-    <h3>Sales platform</h3>
+    <h3>Sales</h3>
     <div data-glimpse="sales"></div>
-    <p>Where an insurance brokerage’s sales team tracks companies, leads and tasks. It includes bulk uploads that check for duplicates, and reports for reps and managers. Built with a teammate.</p>
-    <p class="stack">Cared for with React, TypeScript, PostgreSQL</p>
+    <p>Where the sales team finds clients and keeps them. Reps work from the web or a phone app, and managers see how each team is doing.</p>
+    <p class="stack">Built with React, TypeScript, React Native, PostgreSQL</p>
   </article>
   <article id="p-under">
-    <h3>Underwriting platform</h3>
+    <h3>Underwriting</h3>
     <div data-glimpse="under"></div>
-    <p>Where underwriters request quotes, compare insurers’ bids side by side and place the cover a client chooses. Built with a team.</p>
-    <p class="stack">Cared for with Next.js, NestJS, PostgreSQL, Drizzle</p>
+    <p>Where a client’s needs become a policy. Underwriters ask insurers for prices, compare the offers and place the cover the client chooses.</p>
+    <p>It handles fire, motor, medical and group life, and each one is quoted differently.</p>
+    <p class="stack">Built with Next.js, NestJS, PostgreSQL, Drizzle</p>
+  </article>
+  <article id="p-policies">
+    <h3>Policies</h3>
+    <div data-glimpse="policies"></div>
+    <p>The record of who and what is insured. One policy can cover a whole company’s staff and their families, or a fleet of vehicles, and it keeps changing all year.</p>
+    <p class="stack">Built with Next.js, NestJS, PostgreSQL, Drizzle</p>
   </article>
   <article id="p-claims">
-    <h3>Claims system</h3>
+    <h3>Claims</h3>
     <div data-glimpse="claims"></div>
-    <p>Where life and medical claims are checked, approved or rejected, with dashboards for officers, team leaders and managers. Built with a team.</p>
-    <p class="stack">Cared for with React, Express, PostgreSQL</p>
+    <p>Where life and medical claims are checked, decided and paid. This is the oldest part of the system, and the one I’ve worked on most: more than 1,900 changes.</p>
+    <p class="stack">Built with React, Express, PostgreSQL, Sequelize</p>
   </article>
-  <article id="p-queenie">
-    <h3>Queenie</h3>
-    <div data-glimpse="queenie"></div>
-    <p>A shared project board for small teams, built as a mobile app. It connects to GitHub and uses Claude to match pull requests to the tasks they belong to.</p>
-    <p class="stack">Cared for with Flutter, Supabase, Firebase</p>
+  <article id="p-finance">
+    <h3>Finance</h3>
+    <div data-glimpse="finance"></div>
+    <p>Where the money is followed: what clients pay, what insurers owe and what goes back out in claims.</p>
+    <p class="stack">Built with React, Next.js, Express, NestJS, PostgreSQL</p>
   </article>
-  <article id="p-clinic">
-    <h3>Clinic website and bot</h3>
-    <div data-glimpse="clinic"></div>
-    <p>A website with services and pricing, and a Telegram bot, built with a team, where patients register, manage memberships and handle payments.</p>
-    <p class="stack">Cared for with Next.js, TypeScript, JavaScript</p>
-  </article>
-  <article id="p-events">
-    <h3>Event scheduler</h3>
-    <div data-glimpse="events"></div>
-    <p>A calendar for events with awkward repeats, like every third Thursday or the last weekday of the year.</p>
-    <p class="stack">Cared for with React, Node.js</p>
-    <p><a href="https://github.com/girum54/Custom-Event-Scheduler-Full-Stack-Web-App-">See the code</a></p>
-  </article>
-  <article id="p-jabbok">
-    <h3>Jabbok <span lang="am">ያቦቅ</span></h3>
-    <div data-glimpse="jabbok"></div>
-    <p>An Amharic website for a prayer and gospel ministry. It’s named after a river, so here it stands beside one.</p>
-    <p class="stack">Cared for with React, TypeScript, Tailwind CSS</p>
-    <p><a href="https://holyspirit-encounter.onrender.com">Visit the site</a></p>
-  </article>
-  <article id="p-word">
-    <h3>Scripture bots</h3>
-    <div data-glimpse="word"></div>
-    <p>GiveMeWord is a Telegram bot that sends Bible chapters every day, at the hour you choose, in English or Amharic. It keeps track of your reading streak.</p>
-    <p>GiveMePsalms is its simpler sibling: one Psalm a day, in order.</p>
-    <p><a href="https://github.com/girum54/GiveMeWord_bot">GiveMeWord code</a><br><a href="https://github.com/girum54/GiveMePsalms_bot">GiveMePsalms code</a></p>
+  <article id="p-access">
+    <h3>Access</h3>
+    <div data-glimpse="access"></div>
+    <p>Decides who can see and do what across the system. Insurance records are private, so everyone gets only what their job needs.</p>
+    <p class="stack">Built with NestJS, Better Auth, PostgreSQL</p>
   </article>
   <article id="p-contact">
     <h3>Find me online</h3>
