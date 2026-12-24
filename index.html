@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Girum Tilahun, Software Engineer</title>
-<meta name="description" content="Girum Tilahun is a software engineer who builds and sustains big systems. Step into a small world and help keep it running.">
+<meta name="description" content="Girum Tilahun is a software engineer who builds and sustains big systems. Step into a small garden and help keep it alive.">
 <meta name="theme-color" content="#cfe6b4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 10 16 3l14 7-14 7z' fill='%238fbf72'/%3E%3Cpath d='M2 10v12l14 7V17z' fill='%233c7a4c'/%3E%3Cpath d='M30 10v12l-14 7V17z' fill='%231f5138'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -72,6 +72,12 @@ ul { list-style: none; padding: 0; }
 #stage .g-btn:hover, #plain .g-btn:hover { background: var(--deep); }
 #stage .g-btn[aria-pressed=false], #plain .g-btn[aria-pressed=false] { background: #cfe6b4; color: #0b2a1b; }
 #stage .g-btn:disabled, #plain .g-btn:disabled { background: #cfe6b4; color: #4a6b55; cursor: default; }
+.g-fruit { margin-bottom: 1.3rem; } .g-fruit h4 { font-size: 1.25rem; margin-bottom: .5rem; }
+#stage .g-fruit .g-btn, #plain .g-fruit .g-btn { background: #1f6b44; color: #f1f9e4; }
+#stage .g-fruit .g-btn::before, #plain .g-fruit .g-btn::before { content: ""; display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: #ffd23f; margin-right: .45em; }
+#stage .g-fruit .g-btn[aria-pressed=true], #plain .g-fruit .g-btn[aria-pressed=true] { background: #ffd23f; color: #0b2a1b; }
+#stage .g-fruit .g-btn[aria-pressed=true]::before, #plain .g-fruit .g-btn[aria-pressed=true]::before { background: #0b2a1b; }
+#panel .g-tell, #plain .g-tell { margin: .6rem 0 0; }
 .g-set { display: flex; flex-wrap: wrap; gap: .4rem; }
 .g-field { display: block; font-weight: 500; }
 .glimpse input, .glimpse select { font: inherit; font-weight: 800; color: inherit; background: #fff; border: 2px solid #1f6b44; border-radius: 0; padding: .45rem .5rem; }
@@ -140,13 +146,13 @@ ul { list-style: none; padding: 0; }
   <div class="bottom">
     <h1>I build<br> and sustain<br> big systems.</h1>
     <div class="places" id="places"></div>
-    <p class="status" aria-live="polite"><b id="state">Everything is running</b><span id="hint">Drag to look around. Open any temple.</span></p>
+    <p class="status" aria-live="polite"><b id="state">Everything is growing</b><span id="hint">Drag to look around. Open any tree.</span></p>
   </div>
   <aside id="panel" aria-label="Details" tabindex="-1"><button class="close">Close</button><div id="text"></div></aside>
 </div>
 
 <main id="plain">
-  <button id="enter" hidden>Enter the world</button>
+  <button id="enter" hidden>Enter the garden</button>
   <h1>I build and sustain big systems.</h1>
   <article id="p-about">
     <h3>Girum Tilahun</h3>
@@ -157,44 +163,44 @@ ul { list-style: none; padding: 0; }
     <h3>Sales platform</h3>
     <div data-glimpse="sales"></div>
     <p>Where an insurance brokerage’s sales team tracks companies, leads and tasks. It includes bulk uploads that check for duplicates, and reports for reps and managers. Built with a teammate.</p>
-    <p class="stack">React, TypeScript, PostgreSQL</p>
+    <p class="stack">Cared for with React, TypeScript, PostgreSQL</p>
   </article>
   <article id="p-under">
     <h3>Underwriting platform</h3>
     <div data-glimpse="under"></div>
     <p>Where underwriters request quotes, compare insurers’ bids side by side and place the cover a client chooses. Built with a team.</p>
-    <p class="stack">Next.js, NestJS, PostgreSQL, Drizzle</p>
+    <p class="stack">Cared for with Next.js, NestJS, PostgreSQL, Drizzle</p>
   </article>
   <article id="p-claims">
     <h3>Claims system</h3>
     <div data-glimpse="claims"></div>
     <p>Where life and medical claims are checked, approved or rejected, with dashboards for officers, team leaders and managers. Built with a team.</p>
-    <p class="stack">React, Express, PostgreSQL</p>
+    <p class="stack">Cared for with React, Express, PostgreSQL</p>
   </article>
   <article id="p-queenie">
     <h3>Queenie</h3>
     <div data-glimpse="queenie"></div>
     <p>A shared project board for small teams, built as a mobile app. It connects to GitHub and uses Claude to match pull requests to the tasks they belong to.</p>
-    <p class="stack">Flutter, Supabase, Firebase</p>
+    <p class="stack">Cared for with Flutter, Supabase, Firebase</p>
   </article>
   <article id="p-clinic">
     <h3>Clinic website and bot</h3>
     <div data-glimpse="clinic"></div>
     <p>A website with services and pricing, and a Telegram bot, built with a team, where patients register, manage memberships and handle payments.</p>
-    <p class="stack">Next.js, TypeScript, JavaScript</p>
+    <p class="stack">Cared for with Next.js, TypeScript, JavaScript</p>
   </article>
   <article id="p-events">
     <h3>Event scheduler</h3>
     <div data-glimpse="events"></div>
     <p>A calendar for events with awkward repeats, like every third Thursday or the last weekday of the year.</p>
-    <p class="stack">React, Node.js</p>
+    <p class="stack">Cared for with React, Node.js</p>
     <p><a href="https://github.com/girum54/Custom-Event-Scheduler-Full-Stack-Web-App-">See the code</a></p>
   </article>
   <article id="p-jabbok">
     <h3>Jabbok <span lang="am">ያቦቅ</span></h3>
     <div data-glimpse="jabbok"></div>
     <p>An Amharic website for a prayer and gospel ministry. It’s named after a river, so here it stands beside one.</p>
-    <p class="stack">React, TypeScript, Tailwind CSS</p>
+    <p class="stack">Cared for with React, TypeScript, Tailwind CSS</p>
     <p><a href="https://holyspirit-encounter.onrender.com">Visit the site</a></p>
   </article>
   <article id="p-word">

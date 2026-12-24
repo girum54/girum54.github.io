@@ -109,11 +109,29 @@ function events(el, beat) {
 
 function jabbok(el) { el.append(h('a', { href: 'https://holyspirit-encounter.onrender.com' }, h('img', { src: 'jabbok.webp', width: 1000, height: 660, loading: 'lazy', alt: 'The Jabbok home page: the ministry’s name in Amharic over a river at dawn' }))); }
 
+/* Each feature is a fruit of the tree */
+const fruit = {
+  sales: [['Duplicate check', 'Catches a company that’s already on the list.'], ['Bulk uploads', 'Brings in a whole list at once.'], ['Leads and tasks', 'Shows each rep who to call next.'], ['Reports', 'Gives reps and managers the same numbers.']],
+  under: [['Quote requests', 'Asks the insurers for their prices.'], ['Bid comparison', 'Puts every bid side by side.'], ['Placement', 'Follows the client’s choice through to cover.']],
+  claims: [['Claim checks', 'Shows an officer what’s in each claim.'], ['Decisions', 'Records every approval and rejection.'], ['Dashboards', 'Shows officers, team leaders and managers where things stand.']],
+  queenie: [['Shared board', 'Keeps a small team’s work in one place.'], ['GitHub link', 'Moves cards when the code moves.'], ['Claude matching', 'Finds the task a pull request belongs to.']],
+  clinic: [['Services and prices', 'Answers the first question patients ask.'], ['Registration', 'Signs patients up in a chat.'], ['Memberships', 'Lets patients choose and manage a plan.'], ['Payments', 'Takes payment in the same chat.']],
+  events: [['Awkward repeats', 'Works out dates like the last weekday of a month.'], ['Calendar', 'Shows every event in its month.']],
+  jabbok: [['Amharic pages', 'Speaks to people in their own language.'], ['Prayer requests', 'Gives visitors a way to ask for prayer.'], ['Programmes', 'Tells people what the ministry does.']],
+  word: [['Daily reading', 'Sends the next chapter every day.'], ['Your hour', 'Arrives at the time you choose.'], ['Two languages', 'Reads in English or Amharic.'], ['Streak', 'Counts the days you’ve kept reading.']],
+};
+function basket(id, pick) {
+  const all = fruit[id], box = h('div', { className: 'g-fruit' }); let at = -1;
+  (function draw() { redraw(box, [h('h4', {}, 'Its fruit'), h('div', { className: 'g-set' }, all.map(([t], i) => btn(t, () => { at = at === i ? -1 : i; pick(at, all.length); draw(); }, i === at))), h('p', { className: 'g-tell' }, at < 0 ? 'Pick a fruit to see what it does.' : all[at][1])]); box.lastChild.setAttribute('role', 'status'); })();
+  return box;
+}
+
 const kinds = { sales, under, claims, queenie, clinic, events, jabbok, word };
 const notes = { sales: 1, under: 1, claims: 1, clinic: 1 };
-export function glimpse(root, beat = () => {}) {
+export function glimpse(root, beat = () => {}, pick = () => {}) {
+  root.querySelectorAll('.g-fruit').forEach(e => e.remove());
   for (const el of root.querySelectorAll('[data-glimpse]')) {
-    const id = el.dataset.glimpse; el.replaceChildren(); el.className = 'glimpse g-' + id; kinds[id](el, beat);
+    const id = el.dataset.glimpse; el.replaceChildren(); el.className = 'glimpse g-' + id; kinds[id](el, beat); el.before(basket(id, pick));
     if (notes[id]) el.append(h('p', { className: 'g-note' }, 'A small working copy with made-up names and numbers. The real one stays private.'));
     if (id === 'queenie') el.append(h('p', { className: 'g-note' }, 'A small working copy with made-up tasks.'));
   }
