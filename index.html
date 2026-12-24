@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Girum Tilahun, Software Engineer</title>
+<meta name="description" content="Girum Tilahun is a software engineer who builds and sustains big systems. Step into a small world and help keep it running.">
+<meta name="theme-color" content="#cfe6b4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 10 16 3l14 7-14 7z' fill='%238fbf72'/%3E%3Cpath d='M2 10v12l14 7V17z' fill='%233c7a4c'/%3E%3Cpath d='M30 10v12l-14 7V17z' fill='%231f5138'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;800&family=Noto+Sans+Ethiopic:wght@500;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root { --sky: #cfe6b4; --ink: #0b2a1b; --deep: #0f3323; --pale: #f1f9e4; --ember: #ff7a2f; --edge: clamp(1rem, 3vw, 2.5rem);
+  --sans: "Alegreya Sans", "Noto Sans Ethiopic", system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 1.2rem/1.45 var(--sans); font-variant-numeric: lining-nums; color: var(--ink); background: var(--sky); transition: background .9s, color .9s; }
+body.night { --sky: #0a2217; --ink: #f1f9e4; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 2px; }
+h1, h2, h3 { font-weight: 800; line-height: 1.05; letter-spacing: -.015em; text-wrap: balance; }
+p { max-width: 58ch; text-wrap: pretty; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; }
+
+/* The world */
+#stage { position: fixed; inset: 0; overflow: hidden; }
+#stage canvas { position: absolute; inset: 0; display: block; touch-action: none; cursor: grab; }
+#stage canvas.over { cursor: pointer; }
+#stage canvas:active { cursor: grabbing; }
+.top, .bottom { position: absolute; left: var(--edge); right: var(--edge); display: flex; justify-content: space-between; gap: 1rem 2rem; pointer-events: none; }
+.top > *, .bottom > * { pointer-events: auto; }
+.top { top: 1.2rem; align-items: start; font-weight: 500; }
+.top strong { display: block; font-weight: 800; }
+.top nav { display: flex; flex-wrap: wrap; justify-content: end; gap: .2rem 1.5rem; }
+.top nav button { padding: .3rem 0; font-weight: 500; }
+.top nav button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.bottom { bottom: 1.4rem; align-items: end; pointer-events: none; }
+.bottom h1 { font-size: clamp(2rem, 3.5vw, 3.3rem);  pointer-events: none; }
+.status { text-align: right; font-weight: 500; max-width: 24rem; pointer-events: none; }
+.status b { display: block; width: fit-content; margin-left: auto; font-weight: 800; font-size: 1.45rem; line-height: 1.2; }
+.trouble .status b { background: var(--ember); color: #260d00; padding: .35rem .7rem; }
+
+/* Signs above the buildings */
+.sign { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 800; font-size: 1.05rem; line-height: 1; padding: .4rem .6rem; background: var(--deep); color: var(--pale); will-change: transform; transition: opacity .3s; }
+.sign:hover { background: #1f6b44; }
+.sign.broken { background: var(--ember); color: #260d00; }
+.sign.off { opacity: 0; pointer-events: none; }
+.places { display: none; }
+
+/* What you read when you open a building */
+#panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(29rem, 100%); background: var(--deep); color: var(--pale); padding: 5rem 2.4rem 2.4rem; overflow: auto; transform: translateX(101%); visibility: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s .55s; }
+.reading #panel { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+#panel:focus { outline: none; }
+#panel h3 { font-size: 2.7rem; margin-bottom: 1rem; }
+#panel p { margin-bottom: 1rem; }
+#panel .big { font-size: 2rem; font-weight: 800; }
+#panel .close { position: absolute; top: 1.4rem; right: 2.4rem; font-weight: 800; padding: .3rem 0; }
+.reading .bottom, .reading .top nav { visibility: hidden; }
+.stack { opacity: .85; font-size: 1.05rem; }
+
+/* The same content as an ordinary page */
+#plain { display: none; max-width: 46rem; margin: auto; padding: 3rem var(--edge) 5rem; }
+.plain #plain { display: block; }
+.plain #stage { display: none; }
+#plain h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin: 2rem 0 1rem; }
+#plain article { margin-top: 2.4rem; }
+#plain h3 { font-size: 1.8rem; margin-bottom: .5rem; }
+#plain article p { margin-bottom: .6rem; }
+#plain button { font-weight: 800; text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 760px) {
+  body { font-size: 1.1rem; }
+  .sign:not(.broken) { display: none; }
+  .bottom { flex-direction: column; align-items: stretch; gap: .8rem; bottom: 1rem; }
+  .status { text-align: left; }
+  .status b { font-size: 1.2rem; margin-left: 0; }
+  .bottom br { display: none; }
+  .places { display: flex; gap: .5rem; overflow-x: auto; margin: 0 calc(var(--edge) * -1); padding: 4px var(--edge); scrollbar-width: none; }
+  .places button { flex: none; font-weight: 800; padding: .6rem .8rem; background: var(--deep); color: var(--pale); }
+  .top { white-space: nowrap; }
+  .top nav { gap: .1rem 1rem; max-width: 11rem; }
+  .reading .top { visibility: hidden; }
+  #panel { top: auto; width: 100%; max-height: 58%; padding: 1.6rem 1.4rem; transform: translateY(101%); }
+  #panel h3 { font-size: 2rem; padding-right: 4rem; margin-bottom: .7rem; }
+  #panel .close { top: 1.4rem; right: 1.4rem; }
+}
+</style>
+</head>
+<body class="plain">
+
+<div id="stage">
+  <div id="signs"></div>
+  <header class="top">
+    <p><strong>Girum Tilahun</strong>Software engineer</p>
+    <nav aria-label="Main">
+      <button data-open="about">About</button>
+      <button data-open="contact">Contact</button>
+      <button id="night" aria-pressed="false">Night</button>
+      <button data-plain>Plain page</button>
+    </nav>
+  </header>
+  <div class="bottom">
+    <h1>I build<br> and sustain<br> big systems.</h1>
+    <div class="places" id="places"></div>
+    <p class="status" aria-live="polite"><b id="state">Everything is running</b><span id="hint">Drag to look around. Open any building.</span></p>
+  </div>
+  <aside id="panel" aria-label="Details" tabindex="-1"><button class="close">Close</button><div id="text"></div></aside>
+</div>
+
+<main id="plain">
+  <button id="enter" hidden>Enter the world</button>
+  <h1>I build and sustain big systems.</h1>
+  <article id="p-about">
+    <h3>Girum Tilahun</h3>
+    <p>I’m a software engineer with a BSc and an MSc in Software Engineering. I work across the whole product: the database, the server, and the screens people use all day.</p>
+    <p>I also sustain what I build, with the fixes and improvements that come after launch.</p>
+  </article>
+  <article id="p-sales">
+    <h3>Sales platform</h3>
+    <p>Where an insurance brokerage’s sales team tracks companies, leads and tasks. It includes bulk uploads that check for duplicates, and reports for reps and managers. Built with a teammate.</p>
+    <p class="stack">React, TypeScript, PostgreSQL</p>
+  </article>
+  <article id="p-under">
+    <h3>Underwriting platform</h3>
+    <p>Where underwriters request quotes, compare insurers’ bids side by side and place the cover a client chooses. Built with a team.</p>
+    <p class="stack">Next.js, NestJS, PostgreSQL, Drizzle</p>
+  </article>
+  <article id="p-claims">
+    <h3>Claims system</h3>
+    <p>Where life and medical claims are checked, approved or rejected, with dashboards for officers, team leaders and managers. Built with a team.</p>
+    <p class="stack">React, Express, PostgreSQL</p>
+  </article>
+  <article id="p-queenie">
+    <h3>Queenie</h3>
+    <p>A shared project board for small teams, built as a mobile app. It connects to GitHub and uses Claude to match pull requests to the tasks they belong to.</p>
+    <p class="stack">Flutter, Supabase, Firebase</p>
+  </article>
+  <article id="p-clinic">
+    <h3>Clinic website and bot</h3>
+    <p>A website with services and pricing, and a Telegram bot, built with a team, where patients register, manage memberships and handle payments.</p>
+    <p class="stack">Next.js, TypeScript, JavaScript</p>
+  </article>
+  <article id="p-events">
+    <h3>Event scheduler</h3>
+    <p>A calendar for events with awkward repeats, like every third Thursday or the last weekday of the year.</p>
+    <p class="stack">React, Node.js</p>
+    <p><a href="https://github.com/girum54/Custom-Event-Scheduler-Full-Stack-Web-App-">See the code</a></p>
+  </article>
+  <article id="p-jabbok">
+    <h3>Jabbok <span lang="am">ያቦቅ</span></h3>
+    <p>An Amharic website for a prayer and gospel ministry. It’s named after a river, so here it stands beside one.</p>
+    <p class="stack">React, TypeScript, Tailwind CSS</p>
+    <p><a href="https://holyspirit-encounter.onrender.com">Visit the site</a></p>
+  </article>
+  <article id="p-word">
+    <h3>Scripture bots</h3>
+    <p>GiveMeWord is a Telegram bot that sends Bible chapters every day, at the hour you choose, in English or Amharic. It keeps track of your reading streak.</p>
+    <p>GiveMePsalms is its simpler sibling: one Psalm a day, in order.</p>
+    <p><a href="https://github.com/girum54/GiveMeWord_bot">GiveMeWord code</a><br><a href="https://github.com/girum54/GiveMePsalms_bot">GiveMePsalms code</a></p>
+  </article>
+  <article id="p-contact">
+    <h3>Find me online</h3>
+    <p class="big"><a href="https://www.linkedin.com/in/girum-tilahun-217a0b212">LinkedIn</a></p>
+    <p class="big"><a href="https://github.com/girum54">GitHub</a></p>
+  </article>
+</main>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>
