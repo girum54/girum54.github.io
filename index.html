@@ -60,6 +60,41 @@ ul { list-style: none; padding: 0; }
 .reading .bottom, .reading .top nav { visibility: hidden; }
 .stack { opacity: .85; font-size: 1.05rem; }
 
+/* A small working version of each project */
+.glimpse { background: var(--pale); color: #0b2a1b; padding: 1.1rem; margin-bottom: 1.3rem; font-size: 1.08rem; line-height: 1.3; }
+.g-jabbok { padding: 0; background: none; }
+.glimpse img { display: block; width: 100%; height: auto; }
+#panel .glimpse p, #plain .glimpse p { margin-bottom: 0; }
+.glimpse > * + *, .glimpse > div:not(.g-set, .g-chat) > * + * { margin-top: .8rem; }
+#panel .glimpse .g-say, #plain .glimpse .g-say { font-weight: 800; margin-top: .8rem; min-height: 1.3em; }
+#panel .glimpse .g-note, #plain .glimpse .g-note { font-size: 1rem; margin-top: .9rem; color: #2f5a41; }
+#stage .g-btn, #plain .g-btn { font-weight: 800; text-decoration: none; background: #1f6b44; color: var(--pale); padding: .55rem .8rem; line-height: 1.1; }
+#stage .g-btn:hover, #plain .g-btn:hover { background: var(--deep); }
+#stage .g-btn[aria-pressed=false], #plain .g-btn[aria-pressed=false] { background: #cfe6b4; color: #0b2a1b; }
+#stage .g-btn:disabled, #plain .g-btn:disabled { background: #cfe6b4; color: #4a6b55; cursor: default; }
+.g-set { display: flex; flex-wrap: wrap; gap: .4rem; }
+.g-field { display: block; font-weight: 500; }
+.glimpse input, .glimpse select { font: inherit; font-weight: 800; color: inherit; background: #fff; border: 2px solid #1f6b44; border-radius: 0; padding: .45rem .5rem; }
+.glimpse input { display: block; width: 100%; margin-top: .3rem; }
+.g-rows li { padding: .4rem .5rem; border-top: 1px solid #b9d5a0; }
+.glimpse .g-hot { background: var(--ember); color: #260d00; }
+.glimpse .g-win { background: #bfe39a; }
+.glimpse table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.glimpse th, .glimpse td { text-align: right; padding: .45rem .4rem; font-weight: 400; }
+.glimpse thead th { font-weight: 800; white-space: nowrap; } .glimpse tr > :first-child { width: 19%; } .glimpse tbody th { text-align: left; padding-left: 0; } .glimpse tbody tr { border-top: 1px solid #b9d5a0; }
+.glimpse dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.g-count dd { font-weight: 800; font-size: 1.9rem; line-height: 1; margin: 0; }
+.glimpse .g-slip { grid-template-columns: 1fr; gap: 0; background: #fff; }
+.g-slip div { display: flex; justify-content: space-between; padding: .4rem .6rem; } .g-slip dd { margin: 0; font-weight: 800; }
+.g-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.g-board section { background: #d9ecc2; padding: .5rem; min-height: 8.6rem; } .g-board h4 { font-size: 1rem; line-height: 1.1; }
+.g-board .g-card { background: #fff; padding: .45rem; margin-top: .4rem; font-size: 1rem; line-height: 1.1; } .g-board .g-card.g-win { background: #1f6b44; color: var(--pale); font-weight: 800; }
+.g-chat { height: 11.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: .4rem; } .g-chat p:first-child { margin-top: auto; }
+.g-chat p { background: #fff; padding: .5rem .7rem; max-width: 86%; width: fit-content; } .g-chat .g-me { background: #1f6b44; color: var(--pale); align-self: flex-end; }
+.g-line { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.g-month { display: flex; justify-content: space-between; align-items: center; }
+.g-days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; } .g-days > * { padding: .28rem 0; } .g-days .g-win { background: #1f6b44; color: var(--pale); font-weight: 800; }
+
 /* The same content as an ordinary page */
 #plain { display: none; max-width: 46rem; margin: auto; padding: 3rem var(--edge) 5rem; }
 .plain #plain { display: block; }
@@ -77,12 +112,13 @@ ul { list-style: none; padding: 0; }
   .status { text-align: left; }
   .status b { font-size: 1.2rem; margin-left: 0; }
   .bottom br { display: none; }
+  .glimpse { padding: .9rem; } .glimpse th, .glimpse td { padding: .4rem .3rem; }
   .places { display: flex; gap: .5rem; overflow-x: auto; margin: 0 calc(var(--edge) * -1); padding: 4px var(--edge); scrollbar-width: none; }
   .places button { flex: none; font-weight: 800; padding: .6rem .8rem; background: var(--deep); color: var(--pale); }
   .top { white-space: nowrap; }
   .top nav { gap: .1rem 1rem; max-width: 11rem; }
   .reading .top { visibility: hidden; }
-  #panel { top: auto; width: 100%; max-height: 58%; padding: 1.6rem 1.4rem; transform: translateY(101%); }
+  #panel { top: auto; width: 100%; max-height: 64%; padding: 1.6rem 1.4rem; transform: translateY(101%); }
   #panel h3 { font-size: 2rem; padding-right: 4rem; margin-bottom: .7rem; }
   #panel .close { top: 1.4rem; right: 1.4rem; }
 }
@@ -104,7 +140,7 @@ ul { list-style: none; padding: 0; }
   <div class="bottom">
     <h1>I build<br> and sustain<br> big systems.</h1>
     <div class="places" id="places"></div>
-    <p class="status" aria-live="polite"><b id="state">Everything is running</b><span id="hint">Drag to look around. Open any building.</span></p>
+    <p class="status" aria-live="polite"><b id="state">Everything is running</b><span id="hint">Drag to look around. Open any temple.</span></p>
   </div>
   <aside id="panel" aria-label="Details" tabindex="-1"><button class="close">Close</button><div id="text"></div></aside>
 </div>
@@ -119,43 +155,51 @@ ul { list-style: none; padding: 0; }
   </article>
   <article id="p-sales">
     <h3>Sales platform</h3>
+    <div data-glimpse="sales"></div>
     <p>Where an insurance brokerage’s sales team tracks companies, leads and tasks. It includes bulk uploads that check for duplicates, and reports for reps and managers. Built with a teammate.</p>
     <p class="stack">React, TypeScript, PostgreSQL</p>
   </article>
   <article id="p-under">
     <h3>Underwriting platform</h3>
+    <div data-glimpse="under"></div>
     <p>Where underwriters request quotes, compare insurers’ bids side by side and place the cover a client chooses. Built with a team.</p>
     <p class="stack">Next.js, NestJS, PostgreSQL, Drizzle</p>
   </article>
   <article id="p-claims">
     <h3>Claims system</h3>
+    <div data-glimpse="claims"></div>
     <p>Where life and medical claims are checked, approved or rejected, with dashboards for officers, team leaders and managers. Built with a team.</p>
     <p class="stack">React, Express, PostgreSQL</p>
   </article>
   <article id="p-queenie">
     <h3>Queenie</h3>
+    <div data-glimpse="queenie"></div>
     <p>A shared project board for small teams, built as a mobile app. It connects to GitHub and uses Claude to match pull requests to the tasks they belong to.</p>
     <p class="stack">Flutter, Supabase, Firebase</p>
   </article>
   <article id="p-clinic">
     <h3>Clinic website and bot</h3>
+    <div data-glimpse="clinic"></div>
     <p>A website with services and pricing, and a Telegram bot, built with a team, where patients register, manage memberships and handle payments.</p>
     <p class="stack">Next.js, TypeScript, JavaScript</p>
   </article>
   <article id="p-events">
     <h3>Event scheduler</h3>
+    <div data-glimpse="events"></div>
     <p>A calendar for events with awkward repeats, like every third Thursday or the last weekday of the year.</p>
     <p class="stack">React, Node.js</p>
     <p><a href="https://github.com/girum54/Custom-Event-Scheduler-Full-Stack-Web-App-">See the code</a></p>
   </article>
   <article id="p-jabbok">
     <h3>Jabbok <span lang="am">ያቦቅ</span></h3>
+    <div data-glimpse="jabbok"></div>
     <p>An Amharic website for a prayer and gospel ministry. It’s named after a river, so here it stands beside one.</p>
     <p class="stack">React, TypeScript, Tailwind CSS</p>
     <p><a href="https://holyspirit-encounter.onrender.com">Visit the site</a></p>
   </article>
   <article id="p-word">
     <h3>Scripture bots</h3>
+    <div data-glimpse="word"></div>
     <p>GiveMeWord is a Telegram bot that sends Bible chapters every day, at the hour you choose, in English or Amharic. It keeps track of your reading streak.</p>
     <p>GiveMePsalms is its simpler sibling: one Psalm a day, in order.</p>
     <p><a href="https://github.com/girum54/GiveMeWord_bot">GiveMeWord code</a><br><a href="https://github.com/girum54/GiveMePsalms_bot">GiveMePsalms code</a></p>
