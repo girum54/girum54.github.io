@@ -222,7 +222,7 @@ function fly(v, time = 1.5) { glide = { a: camera.position.clone(), b: v.pos, c:
 let focusBack = null;
 function show(id) {
   if (step >= 0) { endLap(true); back = homeView(); } else if (!open) back = glide ? { target: glide.d.clone(), pos: glide.b.clone() } : { target: controls.target.clone(), pos: camera.position.clone() };
-  focusBack = document.activeElement; open = id; const p = places[id], beat = () => { if (p) { p.rush = 1.6; burst(p, 4); } };
+  if (!$('#panel').contains(document.activeElement)) focusBack = document.activeElement; open = id; const p = places[id], beat = () => { if (p) { p.rush = 1.6; burst(p, 4); } };
   $('#text').innerHTML = $('#p-' + id).innerHTML; glimpse($('#text'), beat, n => { if (n >= 0) beat(); }); body.classList.add('reading'); $('#panel').scrollTop = 0;
   if (p) fly(view(V(p.x, 1.1, p.z), small.matches ? 38 : 27, .9, .22)); else if (id === 'about') fly(view(V(1, 1.4, 2), small.matches ? 32 : 22, .98, .2)); else fly(homeView());
   $('#panel').focus({ preventScroll: true });
@@ -235,6 +235,7 @@ for (const p of list) {
 }
 document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => show(b.dataset.open));
 $('#panel .close').onclick = hide;
+$('#text').addEventListener('click', e => { const a = e.target.closest('[data-story]'); if (!a) return; e.preventDefault(); show(a.dataset.story); $('#text .story')?.scrollIntoView(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') step >= 0 ? endLap() : hide(); });
 let night = false, dusk = 0;
 $('#night').onclick = e => { night = !night; body.classList.toggle('night', night); e.target.textContent = night ? 'Day' : 'Night'; e.target.setAttribute('aria-pressed', night); };

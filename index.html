@@ -62,7 +62,7 @@ ul { list-style: none; padding: 0; }
 .touring #tour { display: block; } .touring .bottom, .touring .top, .reading .top { visibility: hidden; }
 #tour-text b { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1.1; margin-bottom: .5rem; text-wrap: balance; } #tour-text { text-wrap: pretty; }
 .tour-row { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.1rem; }  #tour-end { font-weight: 800; padding: .5rem 0; } #tour-at { margin-left: auto; }
-#plain ol { padding-left: 1.3rem; } #plain li + li { margin-top: .6rem; } #plain ol b { font-weight: 800; }
+#plain ol { padding-left: 1.3rem; } #plain ol li + li { margin-top: .6rem; } #plain ol b { font-weight: 800; }
 
 /* Signs above the rooms */
 .sign { position: absolute; left: 0; top: 0; white-space: nowrap; font-weight: 800; font-size: 1.05rem; line-height: 1; padding: .4rem .6rem; background: var(--deep); color: var(--pale); will-change: transform; transition: opacity .3s; }
@@ -72,15 +72,18 @@ ul { list-style: none; padding: 0; }
 .places { display: none; }
 
 /* What you read when you open a room */
-#panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(29rem, 100%); background: #ffffff; color: #12265e; padding: 5rem 2.4rem 2.4rem; overflow: auto; transform: translateX(101%); visibility: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s .55s; }
+#panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(29rem, 100%); background: #ffffff; color: #12265e; padding: 0 2.4rem 2.4rem; overflow: auto; transform: translateX(101%); visibility: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s .55s; }
 .reading #panel { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
 #panel:focus { outline: none; }
 #panel h3 { font-size: 2.7rem; margin-bottom: 1rem; }
 #panel p { margin-bottom: 1rem; }
 #panel .big { font-size: 2rem; font-weight: 800; } #panel .mail { font-size: 1.55rem; }
-#panel .close { position: absolute; top: 1.4rem; right: 2.4rem; font-weight: 800; padding: .3rem 0; }
+#panel .bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: end; margin: 0 -2.4rem; padding: 1.1rem 2.4rem .6rem; background: inherit; } #panel .close { font-weight: 800; padding: .3rem 0; }
 .reading .bottom, .reading .top nav { visibility: hidden; }
 .stack { opacity: .85; font-size: 1.05rem; }
+h4 { font-size: 1.55rem; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+.story { margin: 1.8rem 0; padding-top: 1.1rem; border-top: 4px solid var(--red); } .story h4 { margin-bottom: .6rem; } #panel .story { scroll-margin-top: 5rem; }
+article > h4, #text > h4 { margin-top: 1.6rem; } .stories { margin-top: .5rem; } .stories a { display: block; padding: .5rem 0; font-weight: 500; }
 
 /* A small working version of each project */
 .glimpse { background: #eaf0ff; color: #12265e; padding: 1.1rem; margin-bottom: 1.3rem; font-size: 1.08rem; line-height: 1.3; }
@@ -152,9 +155,9 @@ ul { list-style: none; padding: 0; }
   .top { white-space: nowrap; }
   .top nav { gap: .1rem 1rem; max-width: 11rem; }
   .reading .top { visibility: hidden; }
-  #panel { top: auto; width: 100%; max-height: 64%; padding: 1.6rem 1.4rem; transform: translateY(101%); }
-  #panel h3 { font-size: 2rem; padding-right: 4rem; margin-bottom: .7rem; }
-  #panel .close { top: 1.4rem; right: 1.4rem; }
+  #panel { top: auto; width: 100%; max-height: 64%; padding: 0 1.4rem 1.6rem; transform: translateY(101%); }
+  #panel h3 { font-size: 2rem; margin-bottom: .7rem; }
+  #panel .bar { margin: 0 -1.4rem; padding: .7rem 1.4rem .3rem; }
 }
 @media (max-width: 760px) and (max-height: 700px) {
   .bottom { gap: .6rem; } .bottom h1 { white-space: nowrap; font-size: min(6.4vw, 1.8rem); } .status:not(.trouble *) #hint { display: none; }
@@ -183,7 +186,7 @@ ul { list-style: none; padding: 0; }
     <p class="status" aria-live="polite"><b id="state">Everyone can work</b><span id="hint">Drag to look around. Open any room.</span><button id="follow">Follow a client</button></p>
   </div>
   <section id="tour" aria-label="Follow a client"><div id="tour-text" aria-live="polite"></div><div class="tour-row"><button id="tour-next">Next</button><button id="tour-end">Leave</button><span id="tour-at"></span></div></section>
-  <aside id="panel" aria-label="Details" tabindex="-1"><button class="close">Close</button><div id="text"></div></aside>
+  <aside id="panel" aria-label="Details" tabindex="-1"><div class="bar"><button class="close">Close</button></div><div id="text"></div></aside>
 </div>
 
 <main id="plain">
@@ -199,6 +202,12 @@ ul { list-style: none; padding: 0; }
       <div><dt>6</dt><dd>parts of the business it covers</dd></div>
     </dl>
     <p>Building it was only the start. I keep it healthy too, by fixing what breaks and adding what people need next.</p>
+    <h4>Three problems I solved</h4>
+    <ul class="stories">
+      <li><a href="#p-sales" data-story="sales">When every Amharic name looked the same</a></li>
+      <li><a href="#p-claims" data-story="claims">The same rejection, entered twice</a></li>
+      <li><a href="#p-under" data-story="under">Twelve questions, one at a time</a></li>
+    </ul>
   </article>
   <article id="p-story">
     <h3>How the company works</h3>
@@ -216,6 +225,11 @@ ul { list-style: none; padding: 0; }
     <h3>Sales</h3>
     <div data-glimpse="sales"></div>
     <p>Where the sales team finds clients and keeps them. Reps work from the web or a phone app, and managers see how each team is doing.</p>
+    <section class="story">
+      <h4>When every Amharic name looked the same</h4>
+      <p>The system warns a rep when a client might already be on file. But it threw away every letter that wasn’t English, so all Amharic names looked identical, and one shared first name was enough to block a new client.</p>
+      <p>I rebuilt the matching to read Amharic, allow for typos and ignore endings like PLC. Reps now see possible matches as they type. If the match is someone else’s client, they see only the name and type.</p>
+    </section>
     <p class="stack">Built with React, TypeScript, React Native, PostgreSQL</p>
   </article>
   <article id="p-under">
@@ -223,6 +237,11 @@ ul { list-style: none; padding: 0; }
     <div data-glimpse="under"></div>
     <p>Where a client’s needs become a policy. Underwriters ask insurers for prices, compare the offers and place the cover the client chooses.</p>
     <p>It handles fire, motor, medical and group life, and each one is quoted differently.</p>
+    <section class="story">
+      <h4>Twelve questions, one at a time</h4>
+      <p>One page asked the database twelve questions, and waited for each answer before asking the next.</p>
+      <p>I cut the repeats and asked the rest together. In my tests, it went from 4.5 seconds to 1.5.</p>
+    </section>
     <p class="stack">Built with Next.js, NestJS, PostgreSQL, Drizzle</p>
   </article>
   <article id="p-policies">
@@ -235,6 +254,11 @@ ul { list-style: none; padding: 0; }
     <h3>Claims</h3>
     <div data-glimpse="claims"></div>
     <p>Where life and medical claims are checked, decided and paid. This is the oldest part of the system, and the one I’ve worked on most: more than 1,900 changes.</p>
+    <section class="story">
+      <h4>The same rejection, entered twice</h4>
+      <p>Staff could record one rejected claim on two different screens, so it counted twice.</p>
+      <p>I set one rule that every screen has to follow: you can’t reject more than what’s left of the claim. An approved rejection now creates its own record, so nobody types it again. When the system says no, it explains why and what to do.</p>
+    </section>
     <p class="stack">Built with React, Express, PostgreSQL, Sequelize</p>
   </article>
   <article id="p-finance">
