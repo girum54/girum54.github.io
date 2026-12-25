@@ -6,6 +6,18 @@
 <title>Girum Tilahun, Software Engineer</title>
 <meta name="description" content="Girum Tilahun is a software engineer who builds and sustains big systems. Step inside a company at work on the system he looks after: an ERP that runs an insurance brokerage.">
 <meta name="theme-color" content="#d3e1ff">
+<link rel="canonical" href="https://girum54.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://girum54.github.io/">
+<meta property="og:site_name" content="Girum Tilahun">
+<meta property="og:title" content="Girum Tilahun, Software Engineer">
+<meta property="og:description" content="I build and sustain big systems. Step inside a company at work on the ERP I build and run.">
+<meta property="og:image" content="https://girum54.github.io/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small 3D company with people at work in its rooms, beside the words: I build and sustain big systems.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%232563eb'/%3E%3Cpath d='M8 6h16v20H8z' fill='%23fff'/%3E%3Cpath d='M8 6h16v5H8z' fill='%23d80e0e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +50,7 @@ ul { list-style: none; padding: 0; }
 .top nav button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .bottom { bottom: 1.4rem; align-items: end; pointer-events: none; }
 .bottom h1 { font-size: clamp(2rem, 3.5vw, 3.3rem);  pointer-events: none; }
+.intro { pointer-events: none; } .intro p { margin-top: .6rem; font-weight: 500; max-width: 21rem; }
 .status { text-align: right; font-weight: 500; max-width: 24rem; pointer-events: none; }
 .status b { display: block; width: fit-content; margin-left: auto; font-weight: 800; font-size: 1.45rem; line-height: 1.2; }
 .trouble .status b { background: var(--ember); color: #12265e; padding: .35rem .7rem; }
@@ -64,7 +77,7 @@ ul { list-style: none; padding: 0; }
 #panel:focus { outline: none; }
 #panel h3 { font-size: 2.7rem; margin-bottom: 1rem; }
 #panel p { margin-bottom: 1rem; }
-#panel .big { font-size: 2rem; font-weight: 800; }
+#panel .big { font-size: 2rem; font-weight: 800; } #panel .mail { font-size: 1.55rem; }
 #panel .close { position: absolute; top: 1.4rem; right: 2.4rem; font-weight: 800; padding: .3rem 0; }
 .reading .bottom, .reading .top nav { visibility: hidden; }
 .stack { opacity: .85; font-size: 1.05rem; }
@@ -129,18 +142,22 @@ ul { list-style: none; padding: 0; }
   body { font-size: 1.1rem; }
   .sign:not(.broken) { display: none; }
   .bottom { flex-direction: column; align-items: stretch; gap: .8rem; bottom: 1rem; }
-  .status { text-align: left; } #follow { margin-left: 0; } #tour { padding: 1.1rem 1.2rem; bottom: 1rem; } #tour-text b { font-size: 1.45rem; }
-  .status b { font-size: 1.2rem; margin-left: 0; }
+  .status { text-align: left; max-width: none; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; } #follow { margin: 0; grid-area: 1 / 2 / 3; align-self: center; } #tour { padding: 1.1rem 1.2rem; bottom: 1rem; } #tour-text b { font-size: 1.45rem; }
+  .status b { font-size: 1.2rem; margin-left: 0; } #hint { line-height: 1.25; }
   .bottom br { display: none; }
   .glimpse { padding: .9rem; } .glimpse th, .glimpse td { padding: .4rem .3rem; }
-  .places { display: flex; gap: .5rem; overflow-x: auto; margin: 0 calc(var(--edge) * -1); padding: 4px var(--edge); scrollbar-width: none; }
-  .places button { flex: none; font-weight: 800; padding: .6rem .8rem; background: var(--deep); color: var(--pale); }
+  .intro p { max-width: none; margin-top: .3rem; }
+  .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .places button { font-weight: 800; font-size: clamp(1rem, 4.6vw, 1.2rem); padding: .6rem .2rem; background: var(--deep); color: var(--pale); }
   .top { white-space: nowrap; }
   .top nav { gap: .1rem 1rem; max-width: 11rem; }
   .reading .top { visibility: hidden; }
   #panel { top: auto; width: 100%; max-height: 64%; padding: 1.6rem 1.4rem; transform: translateY(101%); }
   #panel h3 { font-size: 2rem; padding-right: 4rem; margin-bottom: .7rem; }
   #panel .close { top: 1.4rem; right: 1.4rem; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .bottom { gap: .6rem; } .bottom h1 { white-space: nowrap; font-size: min(6.4vw, 1.8rem); } .status:not(.trouble *) #hint { display: none; }
 }
 </style>
 </head>
@@ -158,7 +175,10 @@ ul { list-style: none; padding: 0; }
     </nav>
   </header>
   <div class="bottom">
-    <h1>I build<br> and sustain<br> big systems.</h1>
+    <div class="intro">
+      <h1>I build<br> and sustain<br> big systems.</h1>
+      <p>I build and run the ERP behind an insurance brokerage, from the first sales call to the last payment.</p>
+    </div>
     <div class="places" id="places"></div>
     <p class="status" aria-live="polite"><b id="state">Everyone can work</b><span id="hint">Drag to look around. Open any room.</span><button id="follow">Follow a client</button></p>
   </div>
@@ -169,6 +189,7 @@ ul { list-style: none; padding: 0; }
 <main id="plain">
   <button id="enter" hidden>Enter the company</button>
   <h1>I build and sustain big systems.</h1>
+  <p>I build and run the ERP behind an insurance brokerage, from the first sales call to the last payment.</p>
   <article id="p-about">
     <h3>Girum Tilahun</h3>
     <p>I’m a software engineer with a BSc and an MSc in Software Engineering. The company you can see runs on the system I look after: an ERP for an insurance brokerage, from the first sales call to the last payment.</p>
@@ -229,7 +250,9 @@ ul { list-style: none; padding: 0; }
     <p class="stack">Built with NestJS, Better Auth, PostgreSQL</p>
   </article>
   <article id="p-contact">
-    <h3>Find me online</h3>
+    <h3>Say hello</h3>
+    <p>Hiring, or have a big system that needs building or rescuing? Write to me.</p>
+    <p class="big mail"><a href="mailto:girumtilahun54@gmail.com">girumtilahun54<wbr>@gmail.com</a></p>
     <p class="big"><a href="https://www.linkedin.com/in/girum-tilahun-217a0b212">LinkedIn</a></p>
     <p class="big"><a href="https://github.com/girum54">GitHub</a></p>
   </article>

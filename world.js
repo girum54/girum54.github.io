@@ -265,12 +265,14 @@ canvas.addEventListener('pointerleave', () => over = null);
 
 /* ---------- Run it ---------- */
 let ratio = Math.min(devicePixelRatio || 1, 1.75);
+let lift = .04; // on phones: how far up the scene sits, to centre it between the header and the headline
 function size() {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
   renderer.setPixelRatio(ratio); renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); controls.minDistance = 12; controls.maxDistance = reachOf() * 1.25;
+  if (small.matches) { const mid = ($('.top').getBoundingClientRect().bottom + $('.bottom').getBoundingClientRect().top) / 2; lift = Math.max(.04, .5 - mid / h); }
   if (!open && step < 0) { const v = homeView(); camera.position.copy(v.pos); controls.target.copy(v.target); glide = null; }
 }
-addEventListener('resize', size);
+addEventListener('resize', size); document.fonts.ready.then(size);
 const ease = u => u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2, v3 = V(0, 0, 0);
 const dayTone = new THREE.Color('#fff8ee'), nightTone = new THREE.Color('#8fb0ff'), plain0 = new THREE.Color('#f6f8ff'), warm = new THREE.Color('#ffdcd6'), stuck = new THREE.Color('#ffe08a'), dim = new THREE.Color('#8d99bb'), blue = new THREE.Color(BLUE);
 let last = 0, clock = calm ? 9 : 0, slow = 0, frames = 0, walked = 0;
@@ -302,7 +304,7 @@ function frame(now) {
   if (glide) { glide.u = Math.min(1, glide.u + dt / glide.time); const e = ease(glide.u); camera.position.lerpVectors(glide.a, glide.b, e); controls.target.lerpVectors(glide.c, glide.d, e); if (glide.u >= 1) glide = null; }
   controls.update(); shift += ((open ? 1 : 0) - shift) * Math.min(1, dt * 5);
   const cw = stage.clientWidth, ch = stage.clientHeight;
-  if (small.matches) camera.setViewOffset(cw, ch, 0, shift * ch * .27 + (1 - shift) * ch * (step >= 0 ? .13 : .04), cw, ch); else camera.setViewOffset(cw, ch, shift * Math.min(464, cw) / 2 - (1 - shift) * (step >= 0 ? .1 : .035) * cw, (1 - shift) * (step >= 0 ? 0 : .035) * ch, cw, ch);
+  if (small.matches) camera.setViewOffset(cw, ch, 0, shift * ch * .27 + (1 - shift) * ch * (step >= 0 ? .13 : lift), cw, ch); else camera.setViewOffset(cw, ch, shift * Math.min(464, cw) / 2 - (1 - shift) * (step >= 0 ? .1 : .035) * cw, (1 - shift) * (step >= 0 ? 0 : .035) * ch, cw, ch);
   renderer.shadowMap.needsUpdate = frames % 3 === 0; renderer.render(scene, camera);
   for (const p of list) {
     v3.copy(p.tag).project(camera); const s = calm ? 0 : Math.sin(now * .06) * p.shake * 4;
